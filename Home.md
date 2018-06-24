@@ -10,6 +10,7 @@ It is compatible with OpenID Connect, WS-Federation (ADFS), and integrated windo
 *   [[Installing the app]]
 *   [[Configuration settings]]
 *   [[Authentication options]]
+*   [[Branding and customisation]]
 
 ### Download the app
 Download the [current release](https://github.com/lithnet/laps-web/releases/)
