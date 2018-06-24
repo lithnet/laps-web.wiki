@@ -69,6 +69,11 @@ A target is an OU, container, computer, or group that you want to control the LA
 | `audit` | Optional. Specifies when an audit email should be sent and to whom. See the `audit` section below |
 | `readers` | Required. A list of principals that are allowed to access the LAPS password for this target. See the `readers` section below |
 
+#### Target matching
+When a request for password is received, the LAPS web app will search first for any targets of type 'Computer' that match the requested name. If none are found, then the LAPS web app will consider any 'Group' targets where the computer is a member of that group. If more than one match is found, then the target that appears first in the list will be used to evaluate the reader permission. If no groups targets match, then the LAPS web app will examine 'Container' targets, and match on the first one it finds.
+
+Note, that once a match to a target rule is made, no other targets are considered. For example, if we have a computer `COMPUTER-A`, and that computer is in `GROUP-A`. If you have _computer target_ for `COMPUTER-A` and a _group target_ for `GROUP-A`, then only the reader permission from the _computer target_ will be evaluated. If the user does not match a reader principal on the _computer target_ they will be denied access to the password, even if they match a principal on the _group target_. The principals on the _group target_ will not be evaluated because the _computer target_ is a more specific match. 
+
 ### `<audit>`
 The `<audit>` element controls when an audit email should be sent and who to send it to.
 ```xml
