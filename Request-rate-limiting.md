@@ -13,3 +13,4 @@ Rate limiting is controlled by the `<lithnet-laps>` element in the `web.config` 
 | `requestsPerMinute` | An integer greater than zero | The number of requests allowed per minute. The default value is 10 |
 | `requestsPerHour` | An integer greater than zero | The number of requests allowed per hour. The default is 50 |
 | `requestsPerDay` | An integer greater than zero| The number of requests allowed per day. The default is 100 |
+| `rateLimitOnXffIP` | `true` `false` | Uses the IP address in the `X-Forwarded-For` header when considering rate-limiting. Only turn this on if your LAPS server is behind a load balancer or firewall that supports this header |
