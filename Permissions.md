@@ -1,7 +1,8 @@
 ## Targets
-The Lithnet LAPS web app uses `<targets>` and `<readers>` to control access to computer LAPS password entries.
+The Lithnet LAPS web app uses `<targets>` to control access to computer LAPS password entries. A target defines who should be able to access a particular LAPS password, and what should happen when they do.
 
 ### Example target configuration
+The following example demonstrates a basic permission setup for the LAPS web app
 ```xml
 <targets>
   <target name="OU=Server Management,DC=dev1,dc=local" 
@@ -15,22 +16,37 @@ The Lithnet LAPS web app uses `<targets>` and `<readers>` to control access to c
   <target name="OU=Workstations,DC=dev1,dc=local" 
           type="Container" 
           expire-after="03:00:00">
-    <audit emailAddresses="desktop-admins@lithnet.io"/>
+    <audit emailOnSuccess="false" 
+           emailOnFailure="true"
+           emailAddresses="desktop-admins@lithnet.io"/>
     <readers>
       <reader principal="DEV1\WorkstationAdmins" />
     </readers>
   </target>
-  <target name="IDM-D1AD1-V01" 
-          type="Computer" 
+  <target name="Domain Controllers" 
+          type="Group" 
           expire-after="01:00:00">
     <audit emailAddresses="domain-admins@lithnet.io"/>
     <readers>
       <reader principal="DEV1\Domain Admins" />
     </readers>
   </target>
+  <target name="IDM-SEC01-V01" 
+          type="Computer" 
+          expire-after="01:00:00">
+    <audit emailAddresses="security-team@lithnet.io"/>
+    <readers>
+      <reader principal="DEV1\Security Team" />
+    </readers>
+  </target>
 </targets>
 ```
+- The `ServerAdmins` group can read passwords for any machine in `OU=Server Management,DC=dev1,dc=local`. Email audits will be sent to `server-admins@lithnet.io` and `security-team@lithnet.io`. Any passwords that are accessed will be set to expire after two hours.
+- The `WorkstationAdmins` group can read passwords for any machine in `OU=Workstations,DC=dev1,dc=local`. Email audits will only be sent for failed attempts to read the passwords. Any passwords that are accessed will be set to expire after three hours.
+- The `Domain Admins` group can read passwords for any machine that is a member of the `Domain Controllers` group. All domain admins are notified when any successful or unsuccessful attempts to read the password are performed. Passwords will be set to expiry one hour after being accessed.
+- Finally, the server `IDM-SEC01-V01` is considered very sensitive, and should only be accessed by members of the `Security Team` group.
 
+## Reference
 ### `<target>`
 A target is an OU, container, computer, or group that you want to control the LAPS password to. 
 
@@ -38,7 +54,10 @@ A target is an OU, container, computer, or group that you want to control the LA
 <target name="OU=Server Management,DC=fim-dev1,dc=local" 
         type="Container" 
         expire-after="02:00:00">
+  <audit ... />
+  <readers>
    ...
+  </readers>
 </target>
 ```
 
@@ -47,5 +66,31 @@ A target is an OU, container, computer, or group that you want to control the LA
 | `name` | Required. The name of the computer, group, or OU |
 | `type` | Required. The type of the target. Allowed values are `Container`, `Computer` or `Group` |
 | `expire-after` | Optional. The amount of time the password will remain valid for after being accessed. For example, if this is set to `01:00:00` (1 hour) then the LAPS password will be set to expire one hour after it has been accessed  |
+| `audit` | Optional. Specifies when an audit email should be sent and to whom. See the `audit` section below |
+| `readers` | Required. A list of principals that are allowed to access the LAPS password for this target. See the `readers` section below |
 
-### `<reader>`
+### `<audit>`
+The `<audit>` element controls when an audit email should be sent and who to send it to.
+```xml
+<audit emailOnSuccess="true" 
+       emailOnFailure="true" 
+       emailAddresses="support@lithnet.io"/>
+```
+ Property | Description |
+| --- | ----- |
+| `emailOnSuccess` | Optional. A `true` or `false` value that specifies if an email should be sent when a password is successfully accessed. The default value is `true` |
+| `emailOnFailure` | Optional. A `true` or `false` value that specifies if an email should be sent when an unsuccessful attempt is made to access a password. The default value is `true` |
+| `emailAddresses` | Optional. A comma-separated list of email recipients |
+
+### `<readers>`
+The `<readers>` element specifies one or more `<reader>` principals that are allowed to access a target's passwords.
+```xml
+<readers>
+  <reader principal="DEV1\WorkstationAdmins" />
+  <reader principal="DEV1\ServerAdmins" />
+</readers>
+```
+| Property | Description |
+| --- | ----- |
+| `principal` | Required. A user samAccountName or userPricipalName, or a group samAccountName |
+
