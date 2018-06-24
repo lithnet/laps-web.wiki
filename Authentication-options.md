@@ -12,7 +12,7 @@ You must configure the IIS web site to disable anonymous authentication, and ena
 ### web.config settings
 In the `<appSettings>` element of the `web.config` file, ensure that the `owin:appStartup` key is set as below, and all other `owin:appStartup` values are commented out.
 ```xml
-    <add key="owin:appStartup" value="Lithnet.Laps.Web.Startup.ConfigureWindowsAuth" />
+<add key="owin:appStartup" value="Lithnet.Laps.Web.Startup.ConfigureWindowsAuth" />
 ```
 
 # Setting up WS-Federation
@@ -22,9 +22,9 @@ You must configure the IIS web site to enable anonymous authentication, and disa
 ### web.config settings
 In the `<appSettings>` element of the `web.config` file, ensure that the `owin:appStartup` key is set as below, and all other `owin:appStartup` values are commented out.
 ```xml
-    <add key="owin:appStartup" value="Lithnet.Laps.Web.Startup.ConfigureWsFederation" />
-    <add key="ida:wtrealm" value="https://laps.lithnet.local/" />
-    <add key="ida:metadata" value="https://adfs.lithnet.io/FederationMetadata/2007-06/FederationMetadata.xml" />
+<add key="owin:appStartup" value="Lithnet.Laps.Web.Startup.ConfigureWsFederation" />
+<add key="ida:wtrealm" value="https://laps.lithnet.local/" />
+<add key="ida:metadata" value="https://adfs.lithnet.io/FederationMetadata/2007-06/FederationMetadata.xml" />
 ```
 Configure the parameters as follows
 
@@ -42,11 +42,11 @@ You must configure the IIS web site to enable anonymous authentication, and disa
 ### web.config settings
 In the `<appSettings>` element of the `web.config` file, ensure that the `owin:appStartup` key is set as below, and all other `owin:appStartup` values are commented out.
 ```xml
-    <add key="owin:appStartup" value="Lithnet.Laps.Web.Startup.ConfigureOpenIDConnect" />
-    <add key="oidc:ClientId" value="your-client-id" />
-    <add key="oidc:ClientSecret" value="your-client-secret" />
-    <add key="oidc:RedirectUri" value="https://laps.lithnet.local/" />
-    <add key="oidc:Authority" value="https://lithnet.okta.com" />
+<add key="owin:appStartup" value="Lithnet.Laps.Web.Startup.ConfigureOpenIDConnect" />
+<add key="oidc:ClientId" value="your-client-id" />
+<add key="oidc:ClientSecret" value="your-client-secret" />
+<add key="oidc:RedirectUri" value="https://laps.lithnet.local/" />
+<add key="oidc:Authority" value="https://lithnet.okta.com" />
 ```
 Configure the parameters as follows
 
