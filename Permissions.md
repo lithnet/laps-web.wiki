@@ -7,13 +7,13 @@ The Lithnet LAPS web app uses `<targets>` and `<readers>` to control access to c
   <target name="OU=Server Management,DC=dev1,dc=local" type="Container" expire-after="02:00:00">
     <audit emailOnSuccess="true" emailOnFailure="true" emailAddresses="server-admins@lithnet.io"/>
      <readers>
-       <reader notify="{user.EmailAddress}" principal="DEV1\ServerAdmins" />
+       <reader principal="DEV1\ServerAdmins" />
      </readers>
   </target>
   <target name="OU=Workstations,DC=dev1,dc=local" type="Container" expire-after="03:00:00">
     <audit emailOnSuccess="true" emailOnFailure="true" emailAddresses="desktop-admins@lithnet.io"/>
     <readers>
-      <reader notify="{user.EmailAddress}" principal="DEV1\WorkstationAdmins" />
+      <reader principal="DEV1\WorkstationAdmins" />
     </readers>
   </target>
   <target name="IDM-D1AD1-V01" type="Computer" expire-after="01:00:00">
