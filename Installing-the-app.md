@@ -11,4 +11,7 @@ Installation requires the following steps
 8. Add a new IIS site, and specify the path you unzipped the content to. Select the application pool you created in step 6, and configure your bindings
 7. Choose your authentication type by reading the [[authentication options]] page and configure IIS appropriately. 
 8. Configure your email, logging and permissions according to the [[configuration settings]] page
-9. Run `%windir%\system32\inetsrv\appcmd.exe unlock config -section:system.webServer/handlers` from an admin command prompt on the server
+9. Run the following commands from an admin command prompt on the server
+`%windir%\system32\inetsrv\appcmd.exe unlock config -section:system.webServer/handlers` 
+`%windir%\system32\inetsrv\appcmd.exe unlock config "LAPS" -section:system.webServer/handlers /commit:site`
+Where `LAPS` is the name of your IIS site
