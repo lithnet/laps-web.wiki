@@ -1,9 +1,5 @@
 The Lithnet LAPS web app controls authorisation to LAPS passwords through the `lithnet-laps/targets` element of the web.config file in the root of the application directory.
 
-Always take a backup of your web.config file before and after making any changes. A malformed web.config file will stop your web site from loading. If this happens, check the event log for the specific details of the problem or roll back the file to a known-good version.
-
-You should also keep a backup copy of your working web.config file. It is easy to accidentally overwrite it when deploying a new version of the web application.
-
 ## Targets
 The Lithnet LAPS web app uses `<targets>` to control access to computer LAPS password entries. A target defines who should be able to access a particular LAPS password, and what should happen when they do.
 
@@ -112,3 +108,7 @@ The `<readers>` element specifies one or more `<reader>` principals that are all
 | --- | ----- |
 | `principal` | Required. A user samAccountName or userPricipalName, or a group samAccountName |
 
+## Managing your web.config file
+Always take a backup of your web.config file before and after making any changes. A malformed web.config file will stop your web site from loading. If this happens, check the event log for the specific details of the problem or roll back the file to a known-good version.
+
+You should also keep a backup copy of your working web.config file. It is easy to accidentally overwrite it when deploying a new version of the web application.
