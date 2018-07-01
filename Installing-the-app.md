@@ -34,4 +34,6 @@ The Lithnet LAPS web app is an ASP.NET application that runs on IIS on Window Se
 
 `%windir%\system32\inetsrv\appcmd.exe unlock config "LAPS" -section:system.webServer/handlers /commit:site`
 
-8. Now that IIS is configured, you can setup your email, logging and permissions according to the [[configuration settings]] page
+8. Configure [[access permissions|Permissions]]
+
+9. Review the other [[configuration settings]] and modify them as appropriate for your environment
