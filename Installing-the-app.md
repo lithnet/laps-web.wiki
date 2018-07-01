@@ -15,15 +15,19 @@ The Lithnet LAPS web app is an ASP.NET application that runs on IIS on Window Se
 2. Open IIS Manager, and right-click `Application Pools` and select `Add Application Pool`. Name the application pool `LAPSWeb` and set the framework version to `.NET Framework 4`, and ensure that the `Integrated` pipeline mode is selected.
 
 [[images/CreateAppPool.png]]
+
 3. Right-click the newly created application pool, and select `Advanced settings`. Modify the `Identity` to the service account you created in the prerequisites section
 
 [[images/AppPoolIdentity.png]]
+
 4. In the IIS Manager, right click `Sites` and `Add web site`. Set your site name, and ensure you select the application pool that was created in the previous step. Specify the path you unzipped the content to (eg C:\inetpub\lapsweb). It is strongly recommended to use a HTTPS binding with an appropriate certificate.
 
 [[images/CreateWebSite.png]]
+
 6. If you plan on using Windows Authentication, select `Authentication` and ensure `Windows Authentication` is enabled, and all others are disabled. If you plan on using WS-Federation or OpenID Connect, ensure that `Anonymous authentication` is enabled and all others are disabled. Note that additional steps are required to configure the authentication type which are detailed on the [[authentication options]] page. 
 
 [[images/AuthType.png]]
+
 7. Run the following commands from an admin command prompt on the server, substituting `LAPS` for the name of your IIS site you created in step 4
 
 `%windir%\system32\inetsrv\appcmd.exe unlock config -section:system.webServer/handlers` 
