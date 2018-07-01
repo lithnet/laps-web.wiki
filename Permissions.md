@@ -1,49 +1,57 @@
+The Lithnet LAPS web app controls authorisation to LAPS passwords through the `lithnet-laps/targets` element of the web.config file in the root of the application directory.
+
+Always take a backup of your web.config file before and after making any changes. A malformed web.config file will stop your web site from loading. If this happens, check the event log for the specific details of the problem or roll back the file to a known-good version.
+
+You should also keep a backup copy of your working web.config file. It is easy to accidentally overwrite it when deploying a new version of the web application.
+
 ## Targets
 The Lithnet LAPS web app uses `<targets>` to control access to computer LAPS password entries. A target defines who should be able to access a particular LAPS password, and what should happen when they do.
 
 ### Example target configuration
 The following example demonstrates a basic permission setup for the LAPS web app
 ```xml
-<targets>
-  <target name="OU=Server Management,DC=dev1,dc=local" 
-          type="Container" 
-          expire-after="02:00:00">
-    <audit emailAddresses="server-admins@lithnet.io,security-team@lithnet.io"/>
-     <readers>
-       <reader principal="DEV1\ServerAdmins" />
+<lithnet-laps>
+  <targets>
+    <target name="OU=Server Management,DC=dev1,dc=local" 
+            type="Container" 
+            expire-after="02:00:00">
+      <audit emailAddresses="server-admins@lithnet.io,security-team@lithnet.io"/>
+       <readers>
+         <reader principal="DEV1\ServerAdmins" />
+       </readers>
+    </target>
+    <target name="OU=Workstations,DC=dev1,dc=local" 
+            type="Container" 
+            expire-after="03:00:00">
+      <audit emailOnSuccess="false" 
+             emailOnFailure="true"
+             emailAddresses="desktop-admins@lithnet.io"/>
+      <readers>
+        <reader principal="DEV1\WorkstationAdmins" />
+      </readers>
+    </target>
+    <target name="Web Servers" 
+            type="Group" 
+            expire-after="01:00:00">
+      <audit emailAddresses="web-admins@lithnet.io"/>
+      <readers>
+        <reader principal="DEV1\Web Admins" />
+      </readers>
+    </target>
+    <target name="IDM-SEC01-V01" 
+            type="Computer" 
+            expire-after="01:00:00">
+      <audit emailAddresses="security-team@lithnet.io"/>
+      <readers>
+        <reader principal="DEV1\Security Team" />
      </readers>
-  </target>
-  <target name="OU=Workstations,DC=dev1,dc=local" 
-          type="Container" 
-          expire-after="03:00:00">
-    <audit emailOnSuccess="false" 
-           emailOnFailure="true"
-           emailAddresses="desktop-admins@lithnet.io"/>
-    <readers>
-      <reader principal="DEV1\WorkstationAdmins" />
-    </readers>
-  </target>
-  <target name="Domain Controllers" 
-          type="Group" 
-          expire-after="01:00:00">
-    <audit emailAddresses="domain-admins@lithnet.io"/>
-    <readers>
-      <reader principal="DEV1\Domain Admins" />
-    </readers>
-  </target>
-  <target name="IDM-SEC01-V01" 
-          type="Computer" 
-          expire-after="01:00:00">
-    <audit emailAddresses="security-team@lithnet.io"/>
-    <readers>
-      <reader principal="DEV1\Security Team" />
-    </readers>
-  </target>
-</targets>
+    </target>
+  </targets>
+</lithnet-laps>
 ```
 - The `ServerAdmins` group can read passwords for any machine in `OU=Server Management,DC=dev1,dc=local`. Email audits will be sent to `server-admins@lithnet.io` and `security-team@lithnet.io`. Any passwords that are accessed will be set to expire after two hours.
 - The `WorkstationAdmins` group can read passwords for any machine in `OU=Workstations,DC=dev1,dc=local`. Email audits will only be sent for failed attempts to read the passwords. Any passwords that are accessed will be set to expire after three hours.
-- The `Domain Admins` group can read passwords for any machine that is a member of the `Domain Controllers` group. All domain admins are notified when any successful or unsuccessful attempts to read the password are performed. Passwords will be set to expiry one hour after being accessed.
+- The `Web Admins` group can read passwords for any machine that is a member of the `Web Servers` group. All domain admins are notified when any successful or unsuccessful attempts to read the password are performed. Passwords will be set to expiry one hour after being accessed.
 - Finally, the server `IDM-SEC01-V01` is considered very sensitive, and should only be accessed by members of the `Security Team` group.
 
 ## Reference
