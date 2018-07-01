@@ -25,3 +25,8 @@ If authentication is required, you can provide credentials explicitly
 
 # Email templates
 See the topic on [[Customizing log and email messages]] for information on how to change the content of the email messages sent by the application
+
+## Managing your web.config file
+Always take a backup of your web.config file before and after making any changes. A malformed web.config file will stop your web site from loading. If this happens, check the event log for the specific details of the problem or roll back the file to a known-good version.
+
+You should also keep a backup copy of your working web.config file. It is easy to accidentally overwrite it when deploying a new version of the web application.
