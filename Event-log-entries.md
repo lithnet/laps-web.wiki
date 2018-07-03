@@ -17,5 +17,4 @@ The Lithnet LAPS web app uses the following event IDs
 | 602 | An error occurred sending the audit failure email |
 | 603 | An error occurred while trying to read a template file |
 | 700 | The identity provider returned an error condition and did not authenticate the user |
-| 701 | An error occurred in the OpenID Connect authentication process |
-| 702 | An error occurred in the WS-Federation authentication process |
+| 701 | An authentication failure was returned by the external authentication process |
