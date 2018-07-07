@@ -19,3 +19,6 @@ The following guide will assist you in configuring your application to use Azure
 <add key="oidc:Authority" value="https://login.microsoftonline.com/lithnet.io" />
 ```
 Note: Azure AD authentication does not require an `oidc:ClientSecret` value
+
+Part 3: Enable multi-factor authentication
+For further security, you can set up a conditional access policy to require multifactor authentication for the app
