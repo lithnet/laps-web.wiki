@@ -19,6 +19,6 @@ The following guide will assist you in configuring your application to use Activ
 
 ```xml
 <add key="owin:appStartup" value="Lithnet.Laps.Web.Startup.ConfigureWsFederation" />
-<add key="ida:wtrealm" value="urn:monash.edu:laps" />
+<add key="ida:wtrealm" value="https://laps.lithnet.local" />
 <add key="ida:metadata" value="https://adfs.lithnet.local/FederationMetadata/2007-06/FederationMetadata.xml" />
 ```
