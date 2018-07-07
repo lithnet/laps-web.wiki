@@ -16,7 +16,7 @@ In the `<appSettings>` element of the `web.config` file, ensure that the `owin:a
 ```
 
 # Setting up WS-Federation
-If you have an ADFS server, you can use that to authenticate users. 
+If you have an ADFS server, you can use that to authenticate users. For step-by-step instructions, see the guide at [[Setting up authentication with Active Directory Federation Services]]
 ### IIS settings
 You must configure the IIS web site to enable anonymous authentication, and disable integrated windows authentication.
 ### web.config settings
@@ -37,6 +37,10 @@ Configure the parameters as follows
 Your ADFS server must be configured to issue the _User Principal Name_ claim.
 
 # Setting up OpenID Connect
+If you have an OpenID Connect provider you can authenticate users with that service. For step-by-step instructions, see our guides
+* [[Setting up authentication with Azure Active Directory]]
+* [[Setting up authentication with Okta]]
+
 ### IIS settings
 You must configure the IIS web site to enable anonymous authentication, and disable integrated windows authentication.
 ### web.config settings
