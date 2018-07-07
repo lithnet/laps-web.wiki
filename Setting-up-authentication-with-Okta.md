@@ -30,4 +30,4 @@ The following guide will assist you in configuring your application to use Okta 
 ```
 
 ## Part 3: Enable multi-factor authentication
-For further security, you should modify your application sign-on policy to require multifactor authentication for the app
+For further security, you can modify your application sign-on policy to require multifactor authentication for the app
