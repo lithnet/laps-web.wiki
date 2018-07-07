@@ -1,12 +1,17 @@
 The following guide will assist you in configuring your application to use Azure Active Directory for authentication. 
-## Part 1: Configure a new application in Azure AD
+## Part 1: Configure IIS
+1. Open IIS Manager, expand the `Sites` list, and select the Lithnet LAPS web site you created at installation time.
+2. In the app setting pane, click `Authentication`
+3. Ensure `Anonymous authentication` is enabled, and all other options are disabled.
+
+## Part 2: Configure a new application in Azure AD
 1. Log into portal.azure.com with administrative credentials, select `All services` and select `Azure Active Directory`
 2. Select `App registrations` and click `New application registration`
 3. Enter `LithnetLAPSWeb` or another suitable application name, and select `Web app/API` as the application type
 4. Enter the base URL where your Lithnet LAPS Web app is hosted (eg https://laps.lithnet.local/)
 5. Take note of the `Application ID` value, this is our OpenID Connect client ID
 
-## Part 2: Configure the Lithnet LAPS web app
+## Part 3: Configure the Lithnet LAPS web app
 1. Open the `web.config` file in the root of the application folder. Ensure no other `owin:appStartup` key is present
 2. Substitute the value for `oidc:ClientId` with the `Application ID` obtained in step 5 above
 3. Substitute the value for `oidc:RedirectUri` with the base URL of your application
@@ -20,5 +25,5 @@ The following guide will assist you in configuring your application to use Azure
 ```
 Note: Azure AD authentication does not require an `oidc:ClientSecret` value
 
-Part 3: Enable multi-factor authentication
+Part 4: Enable multi-factor authentication
 For further security, you can set up a conditional access policy to require multifactor authentication for the app
