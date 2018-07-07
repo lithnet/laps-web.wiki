@@ -28,3 +28,6 @@ The following guide will assist you in configuring your application to use Okta 
 <add key="oidc:RedirectUri" value="https://laps.lithnet.local/" />
 <add key="oidc:Authority" value="https://lithnet.okta.com" />
 ```
+
+## Part 3: Enable multi-factor authentication
+For further security, you should modify your application sign-on policy to require multifactor authentication for the app
