@@ -1,6 +1,10 @@
-The following guide will assist you in configuring your application to use Active Directory Federation Services (AFDS) for authentication. 
+The following guide will assist you in configuring your application to use Active Directory Federation Services (ADFS) for authentication. 
+## Part 1: Configure IIS
+1. Open IIS Manager, expand the `Sites` list, and select the Lithnet LAPS web site you created at installation time.
+2. In the app setting pane, click `Authentication`
+3. Ensure `Anonymous authentication` is enabled, and all other options are disabled.
 
-## Part 1: Configure a new replying party trust in ADFS
+## Part 2: Configure a new replying party trust in ADFS
 1. Open the AFDS console, expand `Trust Relationships`, right-click `Relying Part Trusts` and select `Add relying-party trust`
 2. Click `Next` and select `Enter data about the relying party manually`
 3. Specify `Lithnet LAPS Web App` as the display name
@@ -12,7 +16,7 @@ The following guide will assist you in configuring your application to use Activ
 9. Edit the claim rules for the application. Add a new issuance transform rule to `Send LDAP attributes as claims`
 10. Set 'Issue UPN' as the claim rule name. Select `Active Directory` as the attribute store, `User-Principal-Name` as the `LDAP Attribute` and `UPN` as the outgoing claim type
 
-## Part 2: Configure the Lithnet LAPS web app
+## Part 3: Configure the Lithnet LAPS web app
 1. Open the `web.config` file in the root of the application folder. Ensure no other `owin:appStartup` key is present
 2. Substitute the value for `ida:wtrealm` with the base URL of your application set in step 6
 4. Substitute the `afds.lithnet.local` portion in the `ida:metadata` field with the hostname of your ADFS server
