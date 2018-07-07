@@ -1,6 +1,10 @@
 The following guide will assist you in configuring your application to use Okta for authentication. 
+## Part 1: Configure IIS
+1. Open IIS Manager, expand the `Sites` list, and select the Lithnet LAPS web site you created at installation time.
+2. In the app setting pane, click `Authentication`
+3. Ensure `Anonymous authentication` is enabled, and all other options are disabled.
 
-## Part 1: Configure a new application in Okta
+## Part 2: Configure a new application in Okta
 1. Log into to the Okta admin console with administrative credentials, select `Applications` then `Applications`
 2. Click `Add application`, then `Create new app`
 3. Select `Web` as the platform, and `Open ID Connect` as the sign on method
@@ -14,7 +18,7 @@ The following guide will assist you in configuring your application to use Okta 
 10. Click `Add attribute` and create a new attribute called `upn`, of data type `string`. Select both the `attribute required` and `User personal` check boxes
 11. Click the `Map attributes` button. Find the UPN value, and map it to the okta attribute that contains the Active Directory UPN (eg aduser.userPrincipalName)
 
-## Part 2: Configure the Lithnet LAPS web app
+## Part 3: Configure the Lithnet LAPS web app
 1. Open the `web.config` file in the root of the application folder. Ensure no other `owin:appStartup` key is present
 2. Substitute the value for `oidc:ClientId` with the `Client ID` obtained in step 7 above
 3. Substitute the value for `oidc:ClientSecret` with the `Client secret` obtained in step 7 above
@@ -29,5 +33,5 @@ The following guide will assist you in configuring your application to use Okta 
 <add key="oidc:Authority" value="https://lithnet.okta.com" />
 ```
 
-## Part 3: Enable multi-factor authentication
+## Part 4: Enable multi-factor authentication
 For further security, you can modify your application sign-on policy to require multifactor authentication for the app
