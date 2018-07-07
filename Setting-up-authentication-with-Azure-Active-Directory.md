@@ -10,6 +10,7 @@ The following guide will assist you in configuring your application to use Azure
 3. Enter `LithnetLAPSWeb` or another suitable application name, and select `Web app/API` as the application type
 4. Enter the base URL where your Lithnet LAPS Web app is hosted (eg https://laps.lithnet.local/)
 5. Take note of the `Application ID` value, this is our OpenID Connect client ID
+6. Click `Settings` and then `Properties`. Set the Logout URL to be the same as your base URL, with `/Home/LogOut` appended to it. (eg https://laps.lithnet.local/Home/LogOut)
 
 ## Part 3: Configure the Lithnet LAPS web app
 1. Open the `web.config` file in the root of the application folder. Ensure no other `owin:appStartup` key is present
