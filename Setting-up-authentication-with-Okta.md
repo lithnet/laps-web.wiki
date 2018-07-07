@@ -12,23 +12,22 @@ The following guide will assist you in configuring your application to use Okta 
 4. For the login redirect URI, enter the base URL where your Lithnet LAPS Web app is hosted (eg https://laps.lithnet.local/)
 5. On the general settings page, click `Edit`
 6. Select the `Implicit (Hybrid)` click box under `Client acting on behalf of user`, and ensure `Allow ID token with implicit grant type` is selected. Click `Save`.
-7. Copy both the `client ID` and `client secret` values for use later
-8. Assign the appropriate users to the app
-9. Select `Directory` from the main menu bar, and select `Profile editor`. Find the Lithnet LAPS Web app in the list, and click the `Profile` button
-10. Click `Add attribute` and create a new attribute called `upn`, of data type `string`. Select both the `attribute required` and `User personal` check boxes
-11. Click the `Map attributes` button. Find the UPN value, and map it to the okta attribute that contains the Active Directory UPN (eg aduser.userPrincipalName)
+7. Set the logout URL to your base URL, and append `/Home/LogOut` to the end of it (eg `https://laps.lithnet.local/Home/LogOut`)
+8. Copy the `client ID` value for use later. You do not need the `client secret`.
+9. Assign the appropriate users to the app
+10. Select `Directory` from the main menu bar, and select `Profile editor`. Find the Lithnet LAPS Web app in the list, and click the `Profile` button
+11. Click `Add attribute` and create a new attribute called `upn`, of data type `string`. Select both the `attribute required` and `User personal` check boxes
+12. Click the `Map attributes` button. Find the UPN value, and map it to the okta attribute that contains the Active Directory UPN (eg aduser.userPrincipalName)
 
 ## Part 3: Configure the Lithnet LAPS web app
 1. Open the `web.config` file in the root of the application folder. Ensure no other `owin:appStartup` key is present
 2. Substitute the value for `oidc:ClientId` with the `Client ID` obtained in step 7 above
-3. Substitute the value for `oidc:ClientSecret` with the `Client secret` obtained in step 7 above
 3. Substitute the value for `oidc:RedirectUri` with the base URL of your application
 4. Substitute the value for `oidc:Authority` for the URL of your Okta tenant
 
 ```xml
 <add key="owin:appStartup" value="Lithnet.Laps.Web.Startup.ConfigureOpenIDConnect" />
 <add key="oidc:ClientId" value="0oaffr1ov5sl3NXff7h0" />
-<add key="oidc:ClientSecret" value="fcfbfce4c2e943cca0df6d59f578de10" />
 <add key="oidc:RedirectUri" value="https://laps.lithnet.local/" />
 <add key="oidc:Authority" value="https://lithnet.okta.com" />
 ```
