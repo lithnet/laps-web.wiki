@@ -2,7 +2,7 @@ The Lithnet LAPS web app is an ASP.NET application that runs on IIS on Window Se
 
 ## Prerequisites
 1. Deploy LAPS across your fleet. Getting LAPS up and running is out of scope of this guide. Make sure LAPS is working and you can read the LAPS passwords using the Microsoft-provided tools.
-2. Create a service account to run the LAPS web app as, and [[configure it with permissions|Configure LAPS service account permissions]] to read your LAPS passwords, and optionally set LAPS expiry dates
+2. Create a service account to run the LAPS web app as, and [[configure it with permissions|Configure LAPS service account permissions]] to read your LAPS passwords, and optionally set LAPS expiry dates. This service account must have the `Logon as a batch job` right
 3. Obtain an SSL certificate for your web site
 4. Install IIS on your LAPS server with the following minimum role services
 * .Net Extensibility (v4.x)
