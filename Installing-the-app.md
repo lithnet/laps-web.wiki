@@ -9,6 +9,7 @@ The Lithnet LAPS web app is an ASP.NET application that runs on IIS on Window Se
 * ASP.NET (v4.x)
 * ISAPI Extensions
 * ISAPI Filters
+* Static content
 5. Install at least .NET Framework 4.8 on your LAPS server
 
 ## Installation procedure
