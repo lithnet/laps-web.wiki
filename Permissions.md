@@ -73,6 +73,17 @@ A target is an OU, container, computer, or group that you want to control the LA
 | `audit` | Optional. Specifies when an audit email should be sent and to whom. See the `audit` section below |
 | `readers` | Required. A list of principals that are allowed to access the LAPS password for this target. See the `readers` section below |
 
+##### `expire-after` data format
+The `expire-after` element is parsed using the rules of the [.NET TimeSpan](https://docs.microsoft.com/en-us/dotnet/api/system.timespan.parse?view=netframework-4.8) parser, that vary based on the current culture.
+
+Examples based on en-US culture are as follows
+```
+"6" or "6:00:00:00" or "6.00:00:00" --> 6 Days
+"6:12" --> 6 Hours 12 Minutes
+"6:12:14" --> 6 Hours 12 Minutes 14 Seconds
+"24:00:00" --> Danger Will Robinson: 24 days, not 24 hours
+```
+
 #### Target matching
 The LAPS web app searches for target matches in the following order. If there are multiple matches for a Group or Container type, the first match ordered in the list is used.
 1. Computer
